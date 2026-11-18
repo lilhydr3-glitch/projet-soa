@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Liste des voitures</h2>
+    @if (authService.isAdmin()) {
+      <a class="btn btn-success" routerLink="/add-voiture">Ajouter une voiture</a>
+    }
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Marque</th>
+            <th>Modele</th>
+            <th>Immatriculation</th>
+            <th>Prix / jour</th>
+            <th>Catégorie (agence)</th>
+            <th>Etat</th>
+            @if (authService.isAdmin()) {
+              <th>Actions</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (voiture of voitures; track voiture.idVoiture) {
+            <tr>
+              <td>{{ voiture.idVoiture }}</td>
+              <td>{{ voiture.marque }}</td>
+              <td>{{ voiture.modele }}</td>
+              <td>{{ voiture.immatriculation }}</td>
+              <td>{{ voiture.prixJour }} TND</td>
+              @if (voiture.agence) {
+                <td>{{ voiture.agence.nomAgence }}</td>
+              } @else {
+                <td>PAS D'AGENCE</td>
+              }
+              <td>
+                @if (voiture.disponible) {
+                  <span class="badge text-bg-success">Disponible</span>
+                } @else {
+                  <span class="badge text-bg-secondary">Louée</span>
+                }
+              </td>
+              @if (authService.isAdmin()) {
+                <td>
+                  <a class="btn btn-success btn-sm me-1" [routerLink]="['/updateVoiture', voiture.idVoiture]"
+                    >Modifier</a
+                  >
+                  <button class="btn btn-danger btn-sm" (click)="supprimerVoiture(voiture)">Supprimer</button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

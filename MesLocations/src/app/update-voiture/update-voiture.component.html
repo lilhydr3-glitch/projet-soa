@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="mb-3">
+    <h2 class="h4">Modifier une voiture</h2>
+  </div>
+
+  <form>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Voiture</label>
+      <input readonly type="text" [(ngModel)]="currentVoiture.idVoiture" name="idVoiture" class="form-control" />
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label>Marque</label>
+        <input type="text" [(ngModel)]="currentVoiture.marque" name="marque" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label>Modèle</label>
+        <input type="text" [(ngModel)]="currentVoiture.modele" name="modele" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label>Immatriculation</label>
+        <input
+          type="text"
+          [(ngModel)]="currentVoiture.immatriculation"
+          name="immatriculation"
+          class="form-control"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label>Prix par jour (TND)</label>
+        <input type="number" [(ngModel)]="currentVoiture.prixJour" name="prixJour" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label>Couleur</label>
+        <input type="text" [(ngModel)]="currentVoiture.couleur" name="couleur" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label>Année</label>
+        <input type="number" [(ngModel)]="currentVoiture.annee" name="annee" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label>Date mise en service</label>
+        <input
+          type="date"
+          [ngModel]="currentVoiture.dateMiseEnService | date: 'yyyy-MM-dd'"
+          (ngModelChange)="currentVoiture.dateMiseEnService = $event"
+          name="dateMiseEnService"
+          class="form-control"
+        />
+      </div>
+
+      <div class="col-md-8">
+        <label>Catégorie (agence)</label>
+        <select class="form-select" id="idAgence" name="idAgence" [(ngModel)]="updatedAgenceId">
+          @for (agence of agences; track agence.idAgence) {
+            <option [value]="agence.idAgence">{{ agence.nomAgence }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check mb-2">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="disponible"
+            name="disponible"
+            [(ngModel)]="currentVoiture.disponible"
+          />
+          <label class="form-check-label" for="disponible">Disponible</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" (click)="updateVoiture()" class="btn btn-success">Modifier</button>
+    </div>
+  </form>
+</div>

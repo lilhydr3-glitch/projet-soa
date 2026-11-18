@@ -1,0 +1,52 @@
+<div class="container">
+  <h4 class="mb-3">Recherche par catégorie (agence)</h4>
+
+  <div class="col-md-5 mb-3">
+    <label class="form-label">Catégorie</label>
+    <select class="form-select" name="idAgence" [(ngModel)]="idAgence" (ngModelChange)="onChange()">
+      <option [ngValue]="undefined">-- Choisir une agence --</option>
+      @for (agence of agences; track agence.idAgence) {
+        <option [ngValue]="agence.idAgence">{{ agence.nomAgence }} ({{ agence.ville }})</option>
+      }
+    </select>
+  </div>
+
+  @if (voitures) {
+    <div class="card shadow mb-4">
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Marque</th>
+              <th>Modèle</th>
+              <th>Immatriculation</th>
+              <th>Prix / jour</th>
+              <th>Catégorie</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (voiture of voitures; track voiture.idVoiture) {
+              <tr>
+                <td>{{ voiture.idVoiture }}</td>
+                <td>{{ voiture.marque }}</td>
+                <td>{{ voiture.modele }}</td>
+                <td>{{ voiture.immatriculation }}</td>
+                <td>{{ voiture.prixJour }} TND</td>
+                @if (voiture.agence) {
+                  <td>{{ voiture.agence.nomAgence }}</td>
+                } @else {
+                  <td>PAS DE CATEGORIE</td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6">Aucune voiture dans cette catégorie.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

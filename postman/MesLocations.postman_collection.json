@@ -1,0 +1,142 @@
+﻿{
+  "info": {
+    "name": "Mes Locations - API",
+    "description": "Collection minimale : authentification JWT + CRUD voitures et agences.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseApi", "value": "http://localhost:8082/locationvoiture/api" },
+    { "key": "baseAuth", "value": "http://localhost:8081/users" },
+    { "key": "voitureId", "value": "1" },
+    { "key": "agenceId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentification",
+      "item": [
+        {
+          "name": "1.1 Connexion (sauvegarde du token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const token = pm.response.headers.get('Authorization');",
+                  "if (token) { pm.collectionVariables.set('token', token); }",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseAuth}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "1.2 Profil",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "{{token}}" }],
+            "url": "{{baseAuth}}/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Voitures",
+      "item": [
+        {
+          "name": "2.1 Liste des voitures",
+          "request": { "method": "GET", "url": "{{baseApi}}/voitures" }
+        },
+        {
+          "name": "2.2 Une voiture",
+          "request": { "method": "GET", "url": "{{baseApi}}/voitures/{{voitureId}}" }
+        },
+        {
+          "name": "2.3 Recherche par nom",
+          "request": { "method": "GET", "url": "{{baseApi}}/voitures/search?mc=clio" }
+        },
+        {
+          "name": "2.4 Voitures par categorie (agence)",
+          "request": { "method": "GET", "url": "{{baseApi}}/voitures/agence/{{agenceId}}" }
+        },
+        {
+          "name": "2.5 Ajouter une voiture",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseApi}}/voitures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"immatriculation\": \"TUN 9999\",\n  \"prixJour\": 130,\n  \"couleur\": \"Blanc\",\n  \"annee\": 2024,\n  \"disponible\": true,\n  \"dateMiseEnService\": \"2024-01-15\",\n  \"agence\": { \"idAgence\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "2.6 Modifier une voiture",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseApi}}/voitures/{{voitureId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio 5\",\n  \"immatriculation\": \"TUN 1234\",\n  \"prixJour\": 140,\n  \"couleur\": \"Gris\",\n  \"annee\": 2024,\n  \"disponible\": false,\n  \"dateMiseEnService\": \"2024-02-01\",\n  \"agence\": { \"idAgence\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "2.7 Supprimer une voiture",
+          "request": { "method": "DELETE", "url": "{{baseApi}}/voitures/{{voitureId}}" }
+        }
+      ]
+    },
+    {
+      "name": "3. Agences",
+      "item": [
+        {
+          "name": "3.1 Liste des agences",
+          "request": { "method": "GET", "url": "{{baseApi}}/agences" }
+        },
+        {
+          "name": "3.2 Une agence",
+          "request": { "method": "GET", "url": "{{baseApi}}/agences/{{agenceId}}" }
+        },
+        {
+          "name": "3.3 Ajouter une agence",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseApi}}/agences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomAgence\": \"Nabeul Rent\",\n  \"ville\": \"Nabeul\",\n  \"telephone\": \"+216 72 222 222\",\n  \"description\": \"Agence de location a Nabeul\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3.4 Modifier une agence",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseApi}}/agences/{{agenceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomAgence\": \"Tunis Car Rental\",\n  \"ville\": \"Tunis\",\n  \"telephone\": \"+216 71 111 111\",\n  \"description\": \"Agence du centre de Tunis\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3.5 Supprimer une agence",
+          "request": { "method": "DELETE", "url": "{{baseApi}}/agences/{{agenceId}}" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<div class="container">
+  <h2 class="h4 mb-3">Ajouter une voiture</h2>
+
+  <form>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Marque</label>
+        <input type="text" [(ngModel)]="newVoiture.marque" name="marque" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Modele</label>
+        <input type="text" [(ngModel)]="newVoiture.modele" name="modele" class="form-control" />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Immatriculation</label>
+        <input
+          type="text"
+          [(ngModel)]="newVoiture.immatriculation"
+          name="immatriculation"
+          class="form-control"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Prix par jour (TND)</label>
+        <input type="number" [(ngModel)]="newVoiture.prixJour" name="prixJour" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Couleur</label>
+        <input type="text" [(ngModel)]="newVoiture.couleur" name="couleur" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Annee</label>
+        <input type="number" [(ngModel)]="newVoiture.annee" name="annee" class="form-control" />
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Date mise en service</label>
+        <input
+          type="date"
+          [(ngModel)]="newVoiture.dateMiseEnService"
+          name="dateMiseEnService"
+          class="form-control"
+        />
+      </div>
+
+      <div class="col-md-8">
+        <label class="form-label">Catégorie (agence)</label>
+        <select class="form-select" id="idAgence" name="idAgence" [(ngModel)]="newIdAgence">
+          @for (agence of agences; track agence.idAgence) {
+            <option [value]="agence.idAgence">{{ agence.nomAgence }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check mb-2">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="disponible"
+            name="disponible"
+            [(ngModel)]="newVoiture.disponible"
+          />
+          <label class="form-check-label" for="disponible">Disponible</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" (click)="addVoiture()" class="btn btn-success">Ajouter</button>
+    </div>
+  </form>
+</div>

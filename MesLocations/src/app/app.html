@@ -1,0 +1,74 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/voitures">Mes Locations</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/voitures">Accueil</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="navbarDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Voitures
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            @if (authService.isAdmin()) {
+              <li><a class="dropdown-item" routerLink="/add-voiture">Ajouter</a></li>
+            }
+            <li><a class="dropdown-item" routerLink="/voitures">Lister</a></li>
+            <li><a class="dropdown-item" routerLink="/rechercheParCategorie">Recherche Par Catégorie</a></li>
+            <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
+            <li><a class="dropdown-item" routerLink="/listeAgences">Gestion des catégories</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto m-2">
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="navbarDropdownUser"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            [{{ authService.loggedUser }}]
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUser">
+            @if (!authService.isloggedIn) {
+              <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+            } @else {
+              <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+            }
+            <li><a class="dropdown-item" routerLink="/register">S'inscrire</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>

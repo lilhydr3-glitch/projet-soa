@@ -1,0 +1,41 @@
+<div class="container">
+  <form class="form-inline mb-3">
+    <div class="form-group mx-sm-3 mt-2">
+      <label class="me-2">Nom / marque / immatriculation en tapant :</label>
+      <input #nom [(ngModel)]="searchTerm" name="searchTerm" class="form-control" />
+    </div>
+  </form>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Immatriculation</th>
+            <th>Prix / jour</th>
+            <th>Catégorie</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (voiture of voitures | searchFilter: searchTerm; track voiture.idVoiture) {
+            <tr>
+              <td>{{ voiture.idVoiture }}</td>
+              <td>{{ voiture.marque }}</td>
+              <td>{{ voiture.modele }}</td>
+              <td>{{ voiture.immatriculation }}</td>
+              <td>{{ voiture.prixJour }} TND</td>
+              @if (voiture.agence) {
+                <td>{{ voiture.agence.nomAgence }}</td>
+              } @else {
+                <td>PAS DE CATEGORIE</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

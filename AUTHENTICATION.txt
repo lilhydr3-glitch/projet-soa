@@ -1,0 +1,73 @@
+AUTHENTIFICATION (JWT)
+======================
+
+Le microservice users-microservice (port 8081, contexte /users) gère
+les comptes et délivre les tokens JWT. L'API locationvoiture reste
+ouverte : elle est testée directement avec Postman.
+
+1. Connexion
+------------
+
+POST http://localhost:8081/users/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123"
+}
+
+Réponse : 200 OK, corps vide, et le token dans l'en-tête :
+
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+
+2. Utiliser le token
+--------------------
+
+GET http://localhost:8081/users/profile
+Authorization: Bearer <token>
+
+Réponse :
+
+  { "username": "admin", "roles": ["ADMIN", "USER"] }
+
+3. Inscription
+--------------
+
+POST http://localhost:8081/users/register
+Content-Type: application/json
+
+{
+  "username": "nouveau",
+  "password": "123"
+}
+
+Le rôle USER est attribué automatiquement.
+
+4. Liste des comptes (ADMIN)
+----------------------------
+
+GET http://localhost:8081/users/all
+Authorization: Bearer <token admin>
+
+5. Fichiers concernés
+---------------------
+
+users-microservice/src/main/java/com/hayder/users/security/
+  SecParams.java              clé et préfixe du token
+  JWTAuthenticationFilter.java  vérifie les identifiants et génère le token
+  JWTAuthorizationFilter.java   vérifie le token des requêtes suivantes
+  SecurityConfig.java           règles d'accès
+
+L'application Angular stocke le token dans le localStorage et l'ajoute
+automatiquement aux requêtes via services/token.interceptor.ts.
+
+6. Contrôle d'accès dans Angular
+--------------------------------
+
+  auth.guard.ts     : redirige vers /login si l'utilisateur n'est pas connecté
+  voiture.guard.ts  : réserve /add-voiture et /updateVoiture/:id à l'ADMIN
+                      (redirection vers /app-forbidden sinon)
+
+Les pages /voitures, /rechercheParNom, /rechercheParCategorie et
+/listeAgences ne sont visibles qu'après connexion. L'API locationvoiture
+reste ouverte (pas de filtre JWT côté 8082).
