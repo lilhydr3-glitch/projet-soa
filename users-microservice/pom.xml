@@ -16,6 +16,9 @@
 
 	<properties>
 		<java.version>17</java.version>
+		<!-- Mockito/Byte Buddy recents : necessaires pour executer les tests sur les JDK recents -->
+		<mockito.version>5.23.0</mockito.version>
+		<byte-buddy.version>1.18.11</byte-buddy.version>
 	</properties>
 
 	<dependencies>

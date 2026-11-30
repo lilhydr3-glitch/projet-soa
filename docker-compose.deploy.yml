@@ -1,0 +1,30 @@
+# ============================================================
+#  Surcouche de deploiement : utilise les images publiees (GHCR),
+#  jamais reconstruites sur l'environnement cible.
+#
+#  Utilisation :
+#    IMAGE_TAG=v1.0.0 docker compose \
+#      -f docker-compose.yml -f docker-compose.deploy.yml up -d --no-build
+#  (ou simplement scripts/deploy.sh v1.0.0)
+#
+#  En deploiement, les secrets sont obligatoires : aucune valeur de
+#  repli n'est acceptee (MYSQL_ROOT_PASSWORD, JWT_SECRET).
+# ============================================================
+services:
+  mysql:
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD est requis en deploiement}
+
+  users-microservice:
+    image: ${IMAGE_PREFIX:-ghcr.io/lilhydr3-glitch/projet-soa}/users-microservice:${IMAGE_TAG:?IMAGE_TAG est requis}
+    environment:
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD est requis en deploiement}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET est requis en deploiement}
+
+  locationvoiture:
+    image: ${IMAGE_PREFIX:-ghcr.io/lilhydr3-glitch/projet-soa}/locationvoiture:${IMAGE_TAG:?IMAGE_TAG est requis}
+    environment:
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD est requis en deploiement}
+
+  frontend:
+    image: ${IMAGE_PREFIX:-ghcr.io/lilhydr3-glitch/projet-soa}/frontend:${IMAGE_TAG:?IMAGE_TAG est requis}

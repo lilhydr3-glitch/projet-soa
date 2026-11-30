@@ -7,6 +7,15 @@ target/
 # Logs
 *.log
 
+# Secrets et état local de déploiement
+.env
+.env.*
+!.env.example
+.deployed-version
+
+# Divers
+docker-compose.override.yml
+
 # IDE / éditeurs
 .vscode/
 .idea/

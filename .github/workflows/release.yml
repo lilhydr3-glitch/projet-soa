@@ -1,0 +1,108 @@
+# ============================================================
+#  Livraison - declenchee par un tag de version (ex: v1.0.0).
+#    1. verification (tests + script de controle) avant publication
+#    2. construction et publication des images sur GHCR (tag = version)
+#    3. mise en service de CE tag, sans reconstruction, puis controle de sante
+# ============================================================
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_PREFIX: ghcr.io/${{ github.repository }}
+
+jobs:
+  verify:
+    name: Verification avant publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Tests et controles
+        run: bash scripts/check.sh
+
+  publish:
+    name: Publier ${{ matrix.service }}:${{ github.ref_name }}
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: users-microservice
+            context: ./users-microservice
+          - service: locationvoiture
+            context: ./locationvoiture
+          - service: frontend
+            context: ./MesLocations
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Connexion au registre GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construction et publication
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: |
+            ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:${{ github.ref_name }}
+            ${{ env.IMAGE_PREFIX }}/${{ matrix.service }}:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    name: Mise en service ${{ github.ref_name }}
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Connexion au registre GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Secrets ephemeres de l'environnement de test
+        run: |
+          echo "MYSQL_ROOT_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
+      - name: Deploiement + controle de sante
+        run: bash scripts/deploy.sh "${{ github.ref_name }}"
+
+      - name: Resume
+        run: |
+          echo "### Version ${{ github.ref_name }} en service" >> "$GITHUB_STEP_SUMMARY"
+          echo "Images : \`${IMAGE_PREFIX}/*:${{ github.ref_name }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Sante : /healthz, /users/health et /locationvoiture/health -> 200" >> "$GITHUB_STEP_SUMMARY"

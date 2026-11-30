@@ -1,0 +1,11 @@
+target/
+*.log
+.git/
+.idea/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+Dockerfile
+.dockerignore
