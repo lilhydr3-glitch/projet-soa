@@ -12,7 +12,8 @@ export class AuthService {
   public isloggedIn: Boolean = false;
   public roles!: string[];
 
-  apiURL: string = 'http://localhost:8081/users';
+  // URL relative : le proxy Angular (developpement) ou nginx (conteneur) route /users.
+  apiURL: string = '/users';
   token!: string;
 
   constructor(private router: Router, private http: HttpClient) {

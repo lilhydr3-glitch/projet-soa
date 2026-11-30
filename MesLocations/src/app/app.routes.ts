@@ -3,7 +3,6 @@ import { Routes } from '@angular/router';
 import { AddVoitureComponent } from './add-voiture/add-voiture.component';
 import { authGuard } from './auth.guard';
 import { ForbiddenComponent } from './forbidden/forbidden.component';
-import { ListeAgencesComponent } from './liste-agences/liste-agences.component';
 import { LoginComponent } from './login/login.component';
 import { RechercheParCategorieComponent } from './recherche-par-categorie/recherche-par-categorie.component';
 import { RechercheParNomComponent } from './recherche-par-nom/recherche-par-nom.component';
@@ -39,7 +38,6 @@ export const routes: Routes = [
     component: RechercheParCategorieComponent,
     canActivate: [authGuard],
   },
-  { path: 'listeAgences', component: ListeAgencesComponent, canActivate: [authGuard] },
 
   { path: 'app-forbidden', component: ForbiddenComponent },
   { path: '**', redirectTo: 'login' },

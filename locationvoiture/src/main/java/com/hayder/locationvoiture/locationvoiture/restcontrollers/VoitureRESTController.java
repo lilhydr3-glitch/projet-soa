@@ -66,4 +66,10 @@ public class VoitureRESTController {
     public List<Voiture> getVoituresByAgence(@PathVariable Long idAgence) {
         return voitureService.findByAgence(idAgence);
     }
+
+    /** Recherche par categorie : SUV, Sport, Citadine, Berline, Luxe. */
+    @GetMapping("/categorie/{categorie}")
+    public List<Voiture> getVoituresByCategorie(@PathVariable String categorie) {
+        return voitureService.findByCategorie(categorie);
+    }
 }

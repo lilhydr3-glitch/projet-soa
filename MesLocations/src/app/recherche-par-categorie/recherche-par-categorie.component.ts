@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { Agence } from '../model/agence.model';
+import { CATEGORIES } from '../model/categories';
 import { Voiture } from '../model/voiture.model';
 import { VoitureService } from '../services/voiture.service';
 
@@ -12,23 +12,17 @@ import { VoitureService } from '../services/voiture.service';
   imports: [FormsModule, CommonModule],
   templateUrl: './recherche-par-categorie.component.html',
 })
-export class RechercheParCategorieComponent implements OnInit {
-  agences!: Agence[];
+export class RechercheParCategorieComponent {
+  categories = CATEGORIES;
   voitures!: Voiture[];
-  idAgence!: number;
+  categorie = '';
 
   constructor(private voitureService: VoitureService) {}
 
-  ngOnInit(): void {
-    this.voitureService.listeAgences().subscribe((agences) => {
-      this.agences = agences;
-    });
-  }
-
   onChange() {
-    if (this.idAgence) {
+    if (this.categorie) {
       this.voitureService
-        .rechercherParCategorie(this.idAgence)
+        .rechercherParCategorie(this.categorie)
         .subscribe((voitures) => (this.voitures = voitures));
     } else {
       this.voitures = [];

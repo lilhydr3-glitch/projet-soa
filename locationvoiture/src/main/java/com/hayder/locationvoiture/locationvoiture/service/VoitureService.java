@@ -22,4 +22,6 @@ public interface VoitureService {
     List<Voiture> search(String motCle);
 
     List<Voiture> findByAgence(Long idAgence);
+
+    List<Voiture> findByCategorie(String categorie);
 }

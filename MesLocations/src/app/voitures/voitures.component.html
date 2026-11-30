@@ -16,7 +16,8 @@
             <th>Modele</th>
             <th>Immatriculation</th>
             <th>Prix / jour</th>
-            <th>Catégorie (agence)</th>
+            <th>Catégorie</th>
+            <th>Agence</th>
             <th>Etat</th>
             @if (authService.isAdmin()) {
               <th>Actions</th>
@@ -31,10 +32,11 @@
               <td>{{ voiture.modele }}</td>
               <td>{{ voiture.immatriculation }}</td>
               <td>{{ voiture.prixJour }} TND</td>
+              <td>{{ voiture.categorie }}</td>
               @if (voiture.agence) {
                 <td>{{ voiture.agence.nomAgence }}</td>
               } @else {
-                <td>PAS D'AGENCE</td>
+                <td>—</td>
               }
               <td>
                 @if (voiture.disponible) {
