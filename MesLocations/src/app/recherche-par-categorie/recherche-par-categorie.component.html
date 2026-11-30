@@ -1,12 +1,12 @@
 <div class="container">
-  <h4 class="mb-3">Recherche par catégorie (agence)</h4>
+  <h4 class="mb-3">Recherche par catégorie</h4>
 
   <div class="col-md-5 mb-3">
     <label class="form-label">Catégorie</label>
-    <select class="form-select" name="idAgence" [(ngModel)]="idAgence" (ngModelChange)="onChange()">
-      <option [ngValue]="undefined">-- Choisir une agence --</option>
-      @for (agence of agences; track agence.idAgence) {
-        <option [ngValue]="agence.idAgence">{{ agence.nomAgence }} ({{ agence.ville }})</option>
+    <select class="form-select" name="categorie" [(ngModel)]="categorie" (ngModelChange)="onChange()">
+      <option value="">-- Choisir une catégorie --</option>
+      @for (cat of categories; track cat) {
+        <option [value]="cat">{{ cat }}</option>
       }
     </select>
   </div>
@@ -33,11 +33,7 @@
                 <td>{{ voiture.modele }}</td>
                 <td>{{ voiture.immatriculation }}</td>
                 <td>{{ voiture.prixJour }} TND</td>
-                @if (voiture.agence) {
-                  <td>{{ voiture.agence.nomAgence }}</td>
-                } @else {
-                  <td>PAS DE CATEGORIE</td>
-                }
+                <td>{{ voiture.categorie }}</td>
               </tr>
             } @empty {
               <tr>

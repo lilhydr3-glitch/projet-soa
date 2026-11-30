@@ -15,6 +15,8 @@ public interface VoitureRepository extends JpaRepository<Voiture, Long> {
 
     List<Voiture> findByAgenceIdAgence(Long idAgence);
 
+    List<Voiture> findByCategorieIgnoreCase(String categorie);
+
     @Query("""
             select v from Voiture v
             where lower(v.marque) like lower(concat('%', :mc, '%'))

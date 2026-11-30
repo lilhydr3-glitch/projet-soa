@@ -29,6 +29,9 @@ public class Voiture {
     private Integer annee;
     private Boolean disponible;
 
+    /** Categorie de la voiture : Citadine, Berline, SUV, Sport, Luxe. */
+    private String categorie;
+
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "UTC")
     private Date dateMiseEnService;
 
@@ -107,6 +110,14 @@ public class Voiture {
 
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
+    }
+
+    public String getCategorie() {
+        return categorie;
+    }
+
+    public void setCategorie(String categorie) {
+        this.categorie = categorie;
     }
 
     public Date getDateMiseEnService() {

@@ -25,16 +25,19 @@ public class VoitureServiceImpl implements VoitureService {
         this.agenceRepository = agenceRepository;
     }
 
-    /** Remplace l'agence envoyee par le client par l'agence reellement stockee en base. */
+    /**
+     * Une seule agence : si le client n'envoie pas d'agence, on affecte
+     * automatiquement celle qui existe en base.
+     */
     private void attacherAgence(Voiture voiture) {
         Agence agence = voiture.getAgence();
-        if (agence == null || agence.getIdAgence() == null) {
-            voiture.setAgence(null);
+        if (agence != null && agence.getIdAgence() != null) {
+            voiture.setAgence(agenceRepository.findById(agence.getIdAgence())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND, "Agence introuvable : " + agence.getIdAgence())));
             return;
         }
-        voiture.setAgence(agenceRepository.findById(agence.getIdAgence())
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Agence introuvable : " + agence.getIdAgence())));
+        agenceRepository.findAll().stream().findFirst().ifPresent(voiture::setAgence);
     }
 
     @Override
@@ -82,5 +85,10 @@ public class VoitureServiceImpl implements VoitureService {
     @Override
     public List<Voiture> findByAgence(Long idAgence) {
         return voitureRepository.findByAgenceIdAgence(idAgence);
+    }
+
+    @Override
+    public List<Voiture> findByCategorie(String categorie) {
+        return voitureRepository.findByCategorieIgnoreCase(categorie);
     }
 }

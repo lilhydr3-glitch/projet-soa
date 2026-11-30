@@ -10,5 +10,6 @@ export class Voiture {
   annee!: number;
   disponible!: boolean;
   dateMiseEnService!: Date;
+  categorie!: string;
   agence!: Agence;
 }

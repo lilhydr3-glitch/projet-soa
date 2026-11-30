@@ -2,14 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Agence } from '../model/agence.model';
 import { Voiture } from '../model/voiture.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class VoitureService {
-  apiURL: string = 'http://localhost:8082/locationvoiture/api';
+  // URL relative : le proxy Angular (developpement) ou nginx (conteneur) route /locationvoiture.
+  apiURL: string = '/locationvoiture/api';
 
   constructor(private http: HttpClient) {}
 
@@ -33,24 +33,10 @@ export class VoitureService {
     return this.http.delete(this.apiURL + '/voitures/' + id);
   }
 
-  /** Recherche par categorie (agence). */
-  rechercherParCategorie(idAgence: number): Observable<Voiture[]> {
-    return this.http.get<Voiture[]>(this.apiURL + '/voitures/agence/' + idAgence);
-  }
-
-  listeAgences(): Observable<Agence[]> {
-    return this.http.get<Agence[]>(this.apiURL + '/agences');
-  }
-
-  ajouterAgence(agence: Agence): Observable<Agence> {
-    return this.http.post<Agence>(this.apiURL + '/agences', agence);
-  }
-
-  updateAgence(agence: Agence): Observable<Agence> {
-    return this.http.put<Agence>(this.apiURL + '/agences/' + agence.idAgence, agence);
-  }
-
-  supprimerAgence(id: number) {
-    return this.http.delete(this.apiURL + '/agences/' + id);
+  /** Recherche par categorie : SUV, Sport, Citadine, Berline, Luxe. */
+  rechercherParCategorie(categorie: string): Observable<Voiture[]> {
+    return this.http.get<Voiture[]>(
+      this.apiURL + '/voitures/categorie/' + encodeURIComponent(categorie),
+    );
   }
 }

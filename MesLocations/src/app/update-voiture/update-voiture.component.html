@@ -57,10 +57,11 @@
       </div>
 
       <div class="col-md-8">
-        <label>Catégorie (agence)</label>
-        <select class="form-select" id="idAgence" name="idAgence" [(ngModel)]="updatedAgenceId">
-          @for (agence of agences; track agence.idAgence) {
-            <option [value]="agence.idAgence">{{ agence.nomAgence }}</option>
+        <label>Catégorie</label>
+        <select class="form-select" id="categorie" name="categorie" [(ngModel)]="currentVoiture.categorie">
+          <option value="">-- Choisir une catégorie --</option>
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
           }
         </select>
       </div>
