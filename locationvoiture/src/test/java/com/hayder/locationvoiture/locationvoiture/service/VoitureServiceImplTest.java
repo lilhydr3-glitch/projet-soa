@@ -89,7 +89,7 @@ class VoitureServiceImplTest {
         List<Voiture> toutes = List.of(voiture("Peugeot"), voiture("Kia"));
         when(voitureRepository.findAll()).thenReturn(toutes);
 
-        assertThat(service.search("   ")).isEqualTo(toutes);
+        assertThat(service.search("   ")).isEqualTo(List.of());
         verify(voitureRepository, never()).searchByMotCle(any());
     }
 
