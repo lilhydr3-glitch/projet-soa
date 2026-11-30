@@ -50,7 +50,7 @@ public class SecurityConfig {
             }))
             .authorizeHttpRequests(requests -> requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/login", "/register", "/error").permitAll()
+                .requestMatchers("/login", "/register", "/error", "/health").permitAll()
                 .anyRequest().authenticated()
             )
             // Atelier 15 : authentification + generation du token
