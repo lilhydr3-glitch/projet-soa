@@ -82,6 +82,11 @@ gh api -X PUT repos/lilhydr3-glitch/projet-soa/branches/main/protection \
 Aucun secret n'est versionné : en CI, `MYSQL_ROOT_PASSWORD` et `JWT_SECRET` sont générés
 à chaque exécution (`openssl rand`). En local, ils viennent de `.env` (ignoré par git).
 
+L'environnement `staging` de `release.yml` est le runner GitHub : la pile y est démarrée,
+contrôlée puis détruite avec le runner. Pour un environnement de test persistant, lancer
+les mêmes scripts `deploy.sh` / `rollback.sh` sur la machine cible (runner auto-hébergé
+ou serveur de test).
+
 ## 4. Déroulé du retour arrière
 
 1. La version `v1.0.1` est en service (`.deployed-version` = `v1.0.1`).

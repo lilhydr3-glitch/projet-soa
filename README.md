@@ -225,6 +225,27 @@ ne sont accessibles qu'après authentification (guards Angular).
 - Exécution de pipeline réussie et exécution en échec : onglet **Actions** du dépôt.
 - Fiche d'une page : [`docs/fiche-devops.md`](docs/fiche-devops.md).
 
+## Mettre le dépôt en ligne
+
+```bash
+git push origin feature/app-catalogue feature/devops-chain
+git push origin main
+git push origin v1.0.0          # déclenche Release
+```
+
+Pour tirer les images GHCR en local, utiliser un jeton GitHub personnel avec le droit
+`read:packages` :
+
+```bash
+echo "$GHCR_TOKEN" | docker login ghcr.io -u <utilisateur> --password-stdin
+```
+
+Pour la soutenance, créer une branche de démonstration à partir de `main`, pousser la
+branche et ouvrir une pull request : c'est le scénario « pipeline vert / pipeline rouge »
+décrit plus haut. L'environnement `staging` de `release.yml` est le runner GitHub
+(éphémère) ; sur un hôte persistant, exécuter les mêmes scripts `deploy.sh` /
+`rollback.sh` sur la machine cible.
+
 ## Comptes de test
 
 | Utilisateur | Mot de passe | Rôles |
